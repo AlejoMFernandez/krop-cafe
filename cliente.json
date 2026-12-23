@@ -1,0 +1,82 @@
+{
+  "id": "krop-cafe",
+  "nombre": "KROP · Finest Coffee Club",
+  "pais": "AR",
+  "idioma": "es",
+  "modo": "demo",
+  "whatsapp": "",
+  "instagram": "krop_cafe",
+  "prefijoPedido": "KROP",
+  "marca": {
+    "logo": "img/logo.svg",
+    "logoPanel": "img/logo-claro.svg",
+    "logoClaro": "img/logo-claro.svg",
+    "isotipo": "img/isotipo.svg",
+    "colores": { "fondo": "#F3EEE6", "superficie": "#FBF8F3", "texto": "#151311", "primario": "#A3462A", "acento": "#C9764D", "borde": "#DDD2C6" },
+    "fuentes": {
+      "titulos": "'Fira XC', 'Arial Narrow', sans-serif",
+      "texto": "'Onest', system-ui, sans-serif",
+      "googleFonts": "",
+      "css": "css/fuentes.css"
+    },
+    "estilo": { "forma": "pildora", "sombra": "suave", "borde": "1px", "mayusculas": false }
+  },
+  "modulos": { "carta": true, "carrito": false, "reservas": false, "admin": true, "cartaQR": true },
+  "horarios": {
+    "lun": [["08:00", "20:00"]], "mar": [["08:00", "20:00"]], "mie": [["08:00", "20:00"]], "jue": [["08:00", "20:00"]],
+    "vie": [["08:00", "20:00"]], "sab": [["09:00", "20:00"]], "dom": [["09:30", "19:00"]]
+  },
+  "sucursales": [
+    { "id": "canitas", "nombre": "Las Cañitas", "direccion": "Migueletes 1041, Las Cañitas", "whatsapp": "",
+      "horarios": { "lun": [["08:00", "20:00"]], "mar": [["08:00", "20:00"]], "mie": [["08:00", "20:00"]], "jue": [["08:00", "20:00"]], "vie": [["08:00", "20:00"]], "sab": [["09:00", "20:00"]], "dom": [["09:30", "19:00"]] } },
+    { "id": "viaviva", "nombre": "ViaViva · Barrio Chino", "direccion": "11 de Septiembre de 1888 2387, Paseo ViaViva", "whatsapp": "" }
+  ],
+  "cartaQR": { "estilo": "marca", "textos": { "titulo": "La carta de KROP", "subtitulo": "Escaneá y mirá todo lo que hay hoy" } },
+  "pedidos": { "salidas": ["whatsapp"], "tipos": ["retiro"] },
+  "carta": {
+    "categorias": [
+      { "id": "cafe", "nombre": "Café" },
+      { "id": "frios", "nombre": "Fríos" },
+      { "id": "horno", "nombre": "Horno" },
+      { "id": "brunch", "nombre": "Brunch y salado" },
+      { "id": "dulces", "nombre": "Dulces" }
+    ],
+    "productos": [
+      { "id": "espresso", "categoria": "cafe", "nombre": "Espresso", "descripcion": "Corto e intenso, en vaso de vidrio.", "precio": null, "foto": "img/carta/espresso.webp" },
+      { "id": "cortado", "categoria": "cafe", "nombre": "Cortado", "descripcion": "Espresso con un toque de leche texturizada.", "precio": null, "foto": "img/carta/cortado.webp" },
+      { "id": "flatwhite", "categoria": "cafe", "nombre": "Flat white", "descripcion": "Doble ristretto y leche sedosa, en la taza de barro de la casa.", "precio": null, "foto": "img/carta/flatwhite.webp", "etiquetas": ["casa"] },
+      { "id": "capuccino", "categoria": "cafe", "nombre": "Capuccino", "descripcion": "Espresso, leche y bastante espuma.", "precio": null, "foto": "img/carta/capuccino.webp" },
+      { "id": "latte", "categoria": "cafe", "nombre": "Latte", "descripcion": "Espresso y mucha leche, con latte art.", "precio": null, "foto": "img/carta/latte.webp" },
+      { "id": "latte-vainilla", "categoria": "cafe", "nombre": "Latte de vainilla", "descripcion": "El latte de siempre con vainilla.", "precio": null },
+      { "id": "filtrado", "categoria": "cafe", "nombre": "Filtrado V60", "descripcion": "Café de origen preparado a mano.", "precio": null, "foto": "img/carta/filtrado.webp" },
+      { "id": "chemex", "categoria": "cafe", "nombre": "Chemex", "descripcion": "Para compartir: filtrado limpio y suave.", "precio": null, "foto": "img/carta/chemex.webp" },
+
+      { "id": "icedlatte", "categoria": "frios", "nombre": "Iced latte", "descripcion": "Espresso sobre hielo y leche fría.", "precio": null, "foto": "img/carta/icedlatte.webp" },
+      { "id": "coldbrew", "categoria": "frios", "nombre": "Cold brew", "descripcion": "Café extraído en frío, muchas horas.", "precio": null, "foto": "img/carta/coldbrew.webp" },
+      { "id": "frappu", "categoria": "frios", "nombre": "Frappu miel de caña", "descripcion": "Frío, cremoso y con miel de caña.", "precio": null, "foto": "img/carta/frappu.webp", "etiquetas": ["casa"] },
+      { "id": "matcha", "categoria": "frios", "nombre": "Matcha latte", "descripcion": "Frío o caliente, con leche a elección.", "precio": null, "foto": "img/carta/matcha.webp" },
+      { "id": "frappe", "categoria": "frios", "nombre": "Frappé", "descripcion": "Licuado de café con hielo.", "precio": null, "foto": "img/carta/frappe.webp" },
+      { "id": "jugos", "categoria": "frios", "nombre": "Jugos y licuados", "descripcion": "Exprimidos y licuados del día.", "precio": null, "foto": "img/carta/jugos.webp" },
+
+      { "id": "chipa", "categoria": "horno", "nombre": "Chipá", "descripcion": "De queso, de los que salen tibios.", "precio": null, "foto": "img/carta/chipa.webp" },
+      { "id": "croissant", "categoria": "horno", "nombre": "Croissant", "descripcion": "Hojaldre de manteca.", "precio": null, "foto": "img/carta/croissant.webp" },
+      { "id": "croissant-jyq", "categoria": "horno", "nombre": "Croissant de jamón y queso", "descripcion": "El croissant de la casa, relleno.", "precio": null, "foto": "img/carta/jyq.webp" },
+      { "id": "painchoc", "categoria": "horno", "nombre": "Pain au chocolat", "descripcion": "Hojaldre con barritas de chocolate.", "precio": null, "foto": "img/carta/painchoc.webp" },
+      { "id": "palmerota", "categoria": "horno", "nombre": "Palmerota", "descripcion": "La palmera grande de hojaldre.", "precio": null, "foto": "img/carta/palmerota.webp", "etiquetas": ["casa"] },
+      { "id": "croissant-choco", "categoria": "horno", "nombre": "Croissant de chocolate", "descripcion": "Relleno de chocolate.", "precio": null, "foto": "img/carta/croissantchoco.webp" },
+
+      { "id": "brunch", "categoria": "brunch", "nombre": "Brunch", "descripcion": "Huevos revueltos, pan de masa madre y palta.", "precio": null, "foto": "img/carta/brunch.webp" },
+      { "id": "bowl", "categoria": "brunch", "nombre": "Bowl de yogur", "descripcion": "Yogur, granola, frutas y semillas.", "precio": null, "foto": "img/carta/bowl.webp", "etiquetas": ["veggie"] },
+      { "id": "tostado", "categoria": "brunch", "nombre": "Tostado", "descripcion": "Jamón, queso y tomate en pan crocante.", "precio": null, "foto": "img/carta/tostado.webp" },
+      { "id": "tostado-veggie", "categoria": "brunch", "nombre": "Tostado veggie", "descripcion": "Vegetales asados y queso.", "precio": null, "foto": "img/carta/tostadoveggie.webp", "etiquetas": ["veggie"] },
+      { "id": "tostada-power", "categoria": "brunch", "nombre": "Tostada power", "descripcion": "Pan tostado con banana y toppings.", "precio": null, "foto": "img/carta/tostadapower.webp" },
+      { "id": "lomito", "categoria": "brunch", "nombre": "Sándwich de lomito", "descripcion": "En pan ciabatta.", "precio": null },
+      { "id": "pulled-pork", "categoria": "brunch", "nombre": "Sándwich de pulled pork", "descripcion": "Cerdo desmechado y cocido lento.", "precio": null },
+
+      { "id": "budin", "categoria": "dulces", "nombre": "Budín de arándanos", "descripcion": "Húmedo, con glaseado.", "precio": null, "foto": "img/carta/budin.webp" },
+      { "id": "alfajores", "categoria": "dulces", "nombre": "Alfajores", "descripcion": "De chocolate y de pistacho.", "precio": null, "foto": "img/carta/alfajor.webp" },
+      { "id": "cookie", "categoria": "dulces", "nombre": "Cookie", "descripcion": "Grande, dorada por fuera y blanda adentro.", "precio": null, "foto": "img/carta/cookie.webp" }
+    ]
+  },
+  "textos": { "carrito": "Tu orden del club" }
+}
