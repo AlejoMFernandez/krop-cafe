@@ -21,9 +21,8 @@ body.bloqueado{overflow:hidden}
 .grabado-osc{color:#0c0a09;text-shadow:0 -1px 0 rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.14)}
 
 /* ===== intro ===== */
-#intro{position:fixed;inset:0;z-index:100;background:var(--arcilla);display:none;place-items:center;
-  clip-path:inset(0 0 0 0 round 0);transition:clip-path .85s cubic-bezier(.7,0,.2,1),opacity .35s ease .75s}
-.con-intro #intro{display:grid;animation:intro-seguro .01s linear 5.2s forwards}
+#intro{position:fixed;inset:0;z-index:100;background:var(--arcilla);display:none;place-items:center;}
+.con-intro #intro{display:grid;animation:intro-seguro .01s linear 8s forwards}
 @keyframes intro-seguro{to{opacity:0;visibility:hidden}}
 #intro .i-marca{position:relative;text-align:center}
 #intro .i-krop{font:700 clamp(64px,17vw,230px)/1 var(--f-logo);letter-spacing:.02em;margin:0;
@@ -36,8 +35,7 @@ body.bloqueado{overflow:hidden}
 #intro.grabando .i-punta{opacity:1;transform:translateX(var(--ancho,600px))}
 #intro.firmado .i-punta{opacity:0}
 #intro.firmado .i-club{opacity:1;transform:none}
-#intro.cerrando .i-marca{opacity:0;transition:opacity .3s}
-#intro.fin{opacity:0;pointer-events:none}
+#intro.cerrando .i-marca{opacity:0;transition:opacity .22s}
 
 /* ===== navegación: la credencial colgada ===== */
 .colgante{position:fixed;top:0;right:clamp(16px,3vw,44px);z-index:40;display:flex;flex-direction:column;align-items:center;
@@ -80,9 +78,8 @@ body.bloqueado{overflow:hidden}
 .hb-taza{grid-row:1/3;grid-column:1;justify-self:center;align-self:start;margin:clamp(70px,9.5vw,170px) 0 0;position:relative;z-index:2;
   height:min(52vh,500px);aspect-ratio:.82/1;clip-path:url(#forma-taza);background:var(--arcilla)}
 .hb-taza img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
-.hb-taza img.ve{opacity:1}
-.hb-taza{transform:translateY(24px);transition:transform .9s cubic-bezier(.2,.8,.2,1) .35s}
-.listo .hb-taza{transform:none}
+.hb-taza img.antes{opacity:1;z-index:1}
+.hb-taza img.ve{opacity:1;z-index:2;transition:opacity .9s ease-in-out}
 .hb-pie{grid-row:3;grid-column:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end;gap:28px;margin-top:28px}
 .hb-club{margin:0 0 10px;font:700 12px/1.4 var(--f-logo);letter-spacing:.3em;text-transform:uppercase;color:var(--barro)}
 .hb-pie h1{margin:0;font:900 italic clamp(44px,5.4vw,84px)/.95 var(--f-tit);text-transform:uppercase}

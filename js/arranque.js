@@ -28,44 +28,54 @@ function pintarEstados() {
 }
 pintarEstados(); setInterval(pintarEstados, 60000);
 
-/* ---------- intro: el logo se graba en la arcilla ---------- */
+/* ---------- intro: el logo se graba y la arcilla toma la forma del vaso ---------- */
 const intro = $('#intro');
-function terminarIntro() {
-  root.classList.add('listo'); document.body.classList.remove('bloqueado');
-  if (intro) { intro.classList.add('fin'); setTimeout(() => intro.remove(), 700); }
+const esperar = ms => new Promise(r => setTimeout(r, ms));
+// misma silueta que #forma-taza, en píxeles; con el recuadro completo da la pantalla entera
+function silueta(x, y, w, h, f) {
+  const p = (a, b) => `${(x + a * w).toFixed(1)} ${(y + b * h).toFixed(1)}`;
+  const v = (vaso, pantalla) => pantalla + (vaso - pantalla) * f;
+  return `path("M${p(v(.02, 0), 0)} L${p(v(.98, 1), 0)} Q${p(1, 0)} ${p(v(.995, 1), v(.03, 0))} L${p(v(.88, 1), v(.93, 1))} Q${p(v(.87, 1), 1)} ${p(v(.8, 1), 1)} L${p(v(.2, 0), 1)} Q${p(v(.13, 0), 1)} ${p(v(.12, 0), v(.93, 1))} L${p(v(.005, 0), v(.03, 0))} Q${p(0, 0)} ${p(v(.02, 0), 0)} Z")`;
 }
-(function correrIntro() {
-  if (!root.classList.contains('con-intro') || !intro) { root.classList.add('listo'); return; }
-  document.body.classList.add('bloqueado');
-  const k = $('.i-krop', intro); const movil = innerWidth < 768;
-  Promise.race([
-    Promise.all([document.fonts.ready, ...$$('[data-hero-img]').map(i => i.decode ? i.decode().catch(() => {}) : 0)]),
-    new Promise(r => setTimeout(r, 2400)),
-  ]).then(() => {
+const frenar = e => e.preventDefault();
+let introLista;
+const finIntro = new Promise(r => { introLista = r; });
+(async function correrIntro() {
+  if (!root.classList.contains('con-intro') || !intro) { root.classList.add('listo'); introLista(); return; }
+  ['wheel', 'touchmove'].forEach(t => intro.addEventListener(t, frenar, { passive: false }));
+  try {
+    const k = $('.i-krop', intro), dest = $('[data-intro-destino]'), movil = innerWidth < 768;
+    await Promise.race([Promise.all([document.fonts.ready, $('[data-hero-img]').decode().catch(() => {})]), esperar(2400)]);
     intro.style.setProperty('--ancho', k.offsetWidth + 'px');
     requestAnimationFrame(() => intro.classList.add('grabando'));
-    setTimeout(() => intro.classList.add('firmado'), movil ? 850 : 1050);
-    setTimeout(() => {
-      const dest = $('[data-intro-destino]'); intro.classList.add('cerrando');
-      if (dest) { const r = dest.getBoundingClientRect(); intro.style.clipPath = `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round ${dest.dataset.introRadio || '24px'})`; }
-      setTimeout(terminarIntro, movil ? 520 : 650);
-    }, movil ? 1300 : 1700);
-  });
+    await esperar(movil ? 800 : 1000); intro.classList.add('firmado');
+    await esperar(movil ? 450 : 650); intro.classList.add('cerrando');
+    await esperar(160);
+    const r = dest.getBoundingClientRect(), W = intro.clientWidth, H = intro.clientHeight;
+    const op = { easing: 'cubic-bezier(.65,0,.15,1)', fill: 'forwards' };
+    await intro.animate({ clipPath: [silueta(0, 0, W, H, 0), silueta(r.left, r.top, r.width, r.height, 1)] }, { ...op, duration: movil ? 620 : 760 }).finished;
+    root.classList.add('listo');               // KROP y los textos entran mientras la arcilla deja ver la foto
+    await intro.animate({ opacity: [1, 0] }, { duration: 520, easing: 'ease-out', fill: 'forwards' }).finished;
+  } catch (e) { /* sin soporte: se abre directo */ }
+  root.classList.add('listo'); intro.remove(); introLista();
 })();
 
-/* ---------- hero: la taza que no para ---------- */
-(function () {
-  const taza = $('.hb-taza'); const imgs = $$('img', taza); const cont = $('.hb-cont'); let i = 0;
-  imgs[0].classList.add('ve');
+/* ---------- hero: la taza que no para (fundido entre tazas alineadas) ---------- */
+(async function () {
+  const taza = $('.hb-taza'), imgs = $$('img', taza), cont = $('.hb-cont'); let i = 0, aLaVista = true;
   if (reduce) return;
-  const cargar = () => imgs.forEach(im => { if (im.dataset.src) { im.src = im.dataset.src; im.removeAttribute('data-src'); } });
-  addEventListener('load', () => setTimeout(cargar, 600));
-  setInterval(() => {
-    if (document.hidden) return;
-    const k = (i + 1) % imgs.length; if (imgs[k].dataset.src || !imgs[k].complete) return;
-    imgs[i].classList.remove('ve'); i = k; imgs[i].classList.add('ve');
+  new IntersectionObserver(es => { aLaVista = es[0].isIntersecting; }).observe(taza);
+  await finIntro;
+  for (;;) {
+    const k = (i + 1) % imgs.length, sig = imgs[k];
+    if (sig.dataset.src) { sig.src = sig.dataset.src; sig.removeAttribute('data-src'); }
+    const [ok] = await Promise.all([sig.decode().then(() => true, () => false), esperar(2600)]);
+    if (!ok) { sig.remove(); imgs.splice(k, 1); if (k < i) i--; if (imgs.length < 2) return; continue; }
+    while (document.hidden || !aLaVista) await esperar(400);
+    imgs.forEach(im => im.classList.remove('antes'));
+    imgs[i].classList.replace('ve', 'antes'); sig.classList.add('ve'); i = k;
     cont.textContent = `TAZA ${String(i + 1).padStart(2, '0')} / ${String(imgs.length).padStart(2, '0')}`;
-  }, 700);
+  }
 })();
 
 window.KROP_SEDES = SEDES;
